@@ -1,0 +1,802 @@
+[
+{
+"cat": "PDF",
+"path": "/pdf-reader",
+"name": "PDF reader",
+"desc": "Open and read any PDF",
+"color": "#e5484d",
+"icon": "pdf"
+},
+{
+"cat": "PDF",
+"path": "/pdf-to-excel",
+"name": "PDF to Excel",
+"desc": "Turn PDF tables into a spreadsheet",
+"color": "#16a34a",
+"icon": "x"
+},
+{
+"cat": "PDF",
+"path": "/excel-to-pdf",
+"name": "Excel to PDF",
+"desc": "Turn a sheet into a clean PDF",
+"color": "#f97316",
+"icon": "pdf"
+},
+{
+"cat": "PDF",
+"path": "/merge-pdf",
+"name": "Merge PDF",
+"desc": "Join several PDFs into one file",
+"color": "#e5484d",
+"icon": "merge"
+},
+{
+"cat": "PDF",
+"path": "/split-pdf",
+"name": "Split PDF",
+"desc": "Cut a PDF into smaller files",
+"color": "#f97316",
+"icon": "cut"
+},
+{
+"cat": "PDF",
+"path": "/rotate-pdf",
+"name": "Rotate PDF",
+"desc": "Turn PDF pages the right way up",
+"color": "#8b5cf6",
+"icon": "rot"
+},
+{
+"cat": "PDF",
+"path": "/delete-pdf-pages",
+"name": "Delete PDF pages",
+"desc": "Remove pages you do not need",
+"color": "#dc2626",
+"icon": "pdf"
+},
+{
+"cat": "PDF",
+"path": "/extract-pdf-pages",
+"name": "Extract PDF pages",
+"desc": "Save chosen pages as a new PDF",
+"color": "#ea580c",
+"icon": "pdf"
+},
+{
+"cat": "PDF",
+"path": "/add-page-numbers",
+"name": "Add page numbers to PDF",
+"desc": "Number the pages of a PDF",
+"color": "#0ea5e9",
+"icon": "list"
+},
+{
+"cat": "PDF",
+"path": "/watermark-pdf",
+"name": "Watermark PDF",
+"desc": "Stamp text across every page",
+"color": "#a855f7",
+"icon": "text"
+},
+{
+"cat": "PDF",
+"path": "/jpg-to-pdf",
+"name": "JPG to PDF",
+"desc": "Turn images into a PDF",
+"color": "#f59e0b",
+"icon": "img"
+},
+{
+"cat": "PDF",
+"path": "/pdf-to-jpg",
+"name": "PDF to JPG",
+"desc": "Save each PDF page as an image",
+"color": "#16a34a",
+"icon": "img"
+},
+{
+"cat": "PDF",
+"path": "/pdf-to-text",
+"name": "PDF to text",
+"desc": "Copy all the text out of a PDF",
+"color": "#0d9488",
+"icon": "text"
+},
+{
+"cat": "PDF",
+"path": "/compress-pdf",
+"name": "Compress PDF",
+"desc": "Make a large PDF file smaller",
+"color": "#e5484d",
+"icon": "pdf"
+},
+{
+"cat": "PDF",
+"path": "/pdf-metadata-editor",
+"name": "Edit PDF title and author",
+"desc": "Change PDF metadata",
+"color": "#64748b",
+"icon": "pdf"
+},
+{
+"cat": "PDF",
+"path": "/reverse-pdf",
+"name": "Reverse PDF pages",
+"desc": "Put the pages in the opposite order",
+"color": "#9333ea",
+"icon": "swap"
+},
+{
+"cat": "PDF",
+"path": "/crop-pdf",
+"name": "Crop PDF margins",
+"desc": "Trim the white edges of PDF pages",
+"color": "#ea580c",
+"icon": "cut"
+},
+{
+"cat": "PDF",
+"path": "/grayscale-pdf",
+"name": "PDF to black and white",
+"desc": "Turn a color PDF into grayscale",
+"color": "#475569",
+"icon": "color"
+},
+{
+"cat": "Image",
+"path": "/image-compressor",
+"name": "Image compressor",
+"desc": "Make photos smaller in size",
+"color": "#16a34a",
+"icon": "img"
+},
+{
+"cat": "Image",
+"path": "/image-resizer",
+"name": "Image resizer",
+"desc": "Change the width and height of a photo",
+"color": "#2563eb",
+"icon": "img"
+},
+{
+"cat": "Image",
+"path": "/image-converter",
+"name": "Image converter",
+"desc": "Convert between PNG, JPG and WebP",
+"color": "#0891b2",
+"icon": "img"
+},
+{
+"cat": "Image",
+"path": "/rotate-image",
+"name": "Rotate and flip image",
+"desc": "Turn or mirror a photo",
+"color": "#7c3aed",
+"icon": "rot"
+},
+{
+"cat": "Image",
+"path": "/image-filters",
+"name": "Black and white photo and filters",
+"desc": "Grayscale, sepia, blur and more",
+"color": "#475569",
+"icon": "color"
+},
+{
+"cat": "Image",
+"path": "/image-to-base64",
+"name": "Image to Base64",
+"desc": "Turn an image into a data URL",
+"color": "#db2777",
+"icon": "code"
+},
+{
+"cat": "Image",
+"path": "/crop-image",
+"name": "Crop image",
+"desc": "Cut a photo to the part you want",
+"color": "#0891b2",
+"icon": "cut"
+},
+{
+"cat": "Image",
+"path": "/watermark-image",
+"name": "Add text to image",
+"desc": "Put a watermark or caption on a photo",
+"color": "#a855f7",
+"icon": "text"
+},
+{
+"cat": "Image",
+"path": "/image-color-picker",
+"name": "Color picker from image",
+"desc": "Find the HEX code of any color in a photo",
+"color": "#c026d3",
+"icon": "color"
+},
+{
+"cat": "Image",
+"path": "/favicon-generator",
+"name": "Favicon generator",
+"desc": "Make a website icon (.ico and PNG)",
+"color": "#2563eb",
+"icon": "img"
+},
+{
+"cat": "Image",
+"path": "/circle-crop",
+"name": "Circle crop (round profile picture)",
+"desc": "Make a round photo with a clear background",
+"color": "#db2777",
+"icon": "img"
+},
+{
+"cat": "Image",
+"path": "/combine-images",
+"name": "Combine images",
+"desc": "Join photos side by side or one above another",
+"color": "#16a34a",
+"icon": "merge"
+},
+{
+"cat": "Image",
+"path": "/svg-to-png",
+"name": "SVG to PNG",
+"desc": "Convert SVG graphics to PNG images",
+"color": "#f59e0b",
+"icon": "img"
+},
+{
+"cat": "Image",
+"path": "/remove-exif",
+"name": "Remove photo location (EXIF)",
+"desc": "Delete hidden GPS and camera data",
+"color": "#0f766e",
+"icon": "key"
+},
+{
+"cat": "Text",
+"path": "/word-counter",
+"name": "Word counter",
+"desc": "Count words, characters and sentences",
+"color": "#f59e0b",
+"icon": "text"
+},
+{
+"cat": "Text",
+"path": "/case-converter",
+"name": "Case converter",
+"desc": "UPPER, lower, Title and Sentence case",
+"color": "#eab308",
+"icon": "text"
+},
+{
+"cat": "Text",
+"path": "/remove-line-breaks",
+"name": "Remove line breaks",
+"desc": "Join broken lines into clean text",
+"color": "#f97316",
+"icon": "text"
+},
+{
+"cat": "Text",
+"path": "/find-and-replace",
+"name": "Find and replace text",
+"desc": "Replace words across a whole text",
+"color": "#ca8a04",
+"icon": "text"
+},
+{
+"cat": "Text",
+"path": "/sort-lines",
+"name": "Sort lines",
+"desc": "Sort a list A to Z, by number or shuffle",
+"color": "#d97706",
+"icon": "list"
+},
+{
+"cat": "Text",
+"path": "/remove-duplicate-lines",
+"name": "Remove duplicate lines",
+"desc": "Delete repeated lines from a list",
+"color": "#b45309",
+"icon": "list"
+},
+{
+"cat": "Text",
+"path": "/lorem-ipsum-generator",
+"name": "Lorem ipsum generator",
+"desc": "Placeholder text for designs",
+"color": "#a16207",
+"icon": "text"
+},
+{
+"cat": "Text",
+"path": "/text-to-speech",
+"name": "Text to speech",
+"desc": "Listen to any text read aloud",
+"color": "#0ea5e9",
+"icon": "speech"
+},
+{
+"cat": "Text",
+"path": "/text-compare",
+"name": "Compare text (diff checker)",
+"desc": "Find the differences between two texts",
+"color": "#f97316",
+"icon": "list"
+},
+{
+"cat": "Text",
+"path": "/reverse-text",
+"name": "Reverse text",
+"desc": "Write text backwards or flip word order",
+"color": "#eab308",
+"icon": "swap"
+},
+{
+"cat": "Text",
+"path": "/slug-generator",
+"name": "URL slug generator",
+"desc": "Turn a title into a clean web address",
+"color": "#f59e0b",
+"icon": "code"
+},
+{
+"cat": "Text",
+"path": "/remove-extra-spaces",
+"name": "Remove extra spaces",
+"desc": "Clean up double spaces and blank lines",
+"color": "#ca8a04",
+"icon": "text"
+},
+{
+"cat": "Text",
+"path": "/add-line-numbers",
+"name": "Add line numbers",
+"desc": "Number every line of a text or list",
+"color": "#d97706",
+"icon": "list"
+},
+{
+"cat": "Text",
+"path": "/fancy-text-generator",
+"name": "Fancy text generator",
+"desc": "Stylish fonts for Instagram and bios",
+"color": "#ec4899",
+"icon": "text"
+},
+{
+"cat": "Text",
+"path": "/text-repeater",
+"name": "Text repeater",
+"desc": "Repeat a word or line many times",
+"color": "#b45309",
+"icon": "text"
+},
+{
+"cat": "Text",
+"path": "/random-picker",
+"name": "Random name picker",
+"desc": "Pick a random winner from a list",
+"color": "#0ea5e9",
+"icon": "list"
+},
+{
+"cat": "Text",
+"path": "/extract-emails",
+"name": "Extract emails and links",
+"desc": "Pull email addresses, links and numbers from text",
+"color": "#a16207",
+"icon": "text"
+},
+{
+"cat": "Developer",
+"path": "/json-formatter",
+"name": "JSON formatter and validator",
+"desc": "Beautify, minify and check JSON",
+"color": "#7c3aed",
+"icon": "code"
+},
+{
+"cat": "Developer",
+"path": "/base64-encode-decode",
+"name": "Base64 encode and decode",
+"desc": "Convert text to and from Base64",
+"color": "#6d28d9",
+"icon": "code"
+},
+{
+"cat": "Developer",
+"path": "/url-encode-decode",
+"name": "URL encode and decode",
+"desc": "Escape special characters in links",
+"color": "#5b21b6",
+"icon": "code"
+},
+{
+"cat": "Developer",
+"path": "/password-generator",
+"name": "Password generator",
+"desc": "Create strong random passwords",
+"color": "#059669",
+"icon": "key"
+},
+{
+"cat": "Developer",
+"path": "/uuid-generator",
+"name": "UUID generator",
+"desc": "Random unique IDs (UUID v4)",
+"color": "#4f46e5",
+"icon": "hash"
+},
+{
+"cat": "Developer",
+"path": "/qr-code-generator",
+"name": "QR code generator",
+"desc": "Make a QR code for a link or text",
+"color": "#9333ea",
+"icon": "qr"
+},
+{
+"cat": "Developer",
+"path": "/hash-generator",
+"name": "Hash generator (SHA-256)",
+"desc": "SHA-1, SHA-256 and SHA-512 hashes",
+"color": "#7e22ce",
+"icon": "hash"
+},
+{
+"cat": "Developer",
+"path": "/color-converter",
+"name": "Color converter (HEX, RGB, HSL)",
+"desc": "Convert HEX, RGB and HSL colors",
+"color": "#c026d3",
+"icon": "color"
+},
+{
+"cat": "Developer",
+"path": "/markdown-to-html",
+"name": "Markdown to HTML",
+"desc": "Convert Markdown and preview it",
+"color": "#4f46e5",
+"icon": "code"
+},
+{
+"cat": "Developer",
+"path": "/html-entities",
+"name": "HTML entity encoder",
+"desc": "Escape < > & and special characters",
+"color": "#6d28d9",
+"icon": "code"
+},
+{
+"cat": "Developer",
+"path": "/jwt-decoder",
+"name": "JWT decoder",
+"desc": "Read the header and payload of a JWT",
+"color": "#7c3aed",
+"icon": "key"
+},
+{
+"cat": "Developer",
+"path": "/timestamp-converter",
+"name": "Unix timestamp converter",
+"desc": "Epoch time to date and back",
+"color": "#5b21b6",
+"icon": "cal"
+},
+{
+"cat": "Developer",
+"path": "/number-base-converter",
+"name": "Binary, hex and decimal converter",
+"desc": "Convert numbers between bases 2, 8, 10 and 16",
+"color": "#4338ca",
+"icon": "hash"
+},
+{
+"cat": "Developer",
+"path": "/regex-tester",
+"name": "Regex tester",
+"desc": "Test regular expressions with live matches",
+"color": "#7e22ce",
+"icon": "code"
+},
+{
+"cat": "Developer",
+"path": "/csv-to-json",
+"name": "CSV to JSON",
+"desc": "Convert spreadsheet CSV data to JSON",
+"color": "#9333ea",
+"icon": "x"
+},
+{
+"cat": "Developer",
+"path": "/json-to-csv",
+"name": "JSON to CSV",
+"desc": "Turn JSON data into a spreadsheet file",
+"color": "#a21caf",
+"icon": "x"
+},
+{
+"cat": "Developer",
+"path": "/css-minifier",
+"name": "CSS minifier",
+"desc": "Shrink CSS by removing spaces and comments",
+"color": "#c026d3",
+"icon": "code"
+},
+{
+"cat": "Calculators",
+"path": "/percentage-calculator",
+"name": "Percentage calculator",
+"desc": "What is X% of Y, % change and more",
+"color": "#2563eb",
+"icon": "pct"
+},
+{
+"cat": "Calculators",
+"path": "/age-calculator",
+"name": "Age calculator",
+"desc": "Exact age in years, months and days",
+"color": "#0891b2",
+"icon": "cal"
+},
+{
+"cat": "Calculators",
+"path": "/bmi-calculator",
+"name": "BMI calculator",
+"desc": "Body mass index from height and weight",
+"color": "#16a34a",
+"icon": "heart"
+},
+{
+"cat": "Calculators",
+"path": "/date-difference-calculator",
+"name": "Days between dates",
+"desc": "Count days, weeks and months between dates",
+"color": "#0d9488",
+"icon": "cal"
+},
+{
+"cat": "Calculators",
+"path": "/unit-converter",
+"name": "Unit converter",
+"desc": "Length, weight, temperature, area and more",
+"color": "#4f46e5",
+"icon": "swap"
+},
+{
+"cat": "Calculators",
+"path": "/average-calculator",
+"name": "Average calculator",
+"desc": "Mean, median, mode and range",
+"color": "#7c3aed",
+"icon": "chart"
+},
+{
+"cat": "Calculators",
+"path": "/gpa-calculator",
+"name": "GPA calculator",
+"desc": "Grade point average from your courses",
+"color": "#2563eb",
+"icon": "chart"
+},
+{
+"cat": "Calculators",
+"path": "/fraction-calculator",
+"name": "Fraction calculator",
+"desc": "Add, subtract, multiply and divide fractions",
+"color": "#0891b2",
+"icon": "pct"
+},
+{
+"cat": "Calculators",
+"path": "/online-calculator",
+"name": "Online calculator",
+"desc": "Simple calculator with brackets and percent",
+"color": "#4f46e5",
+"icon": "pct"
+},
+{
+"cat": "Calculators",
+"path": "/random-number-generator",
+"name": "Random number generator",
+"desc": "Random numbers in any range",
+"color": "#7c3aed",
+"icon": "hash"
+},
+{
+"cat": "Calculators",
+"path": "/time-calculator",
+"name": "Time calculator (hours between times)",
+"desc": "Hours worked and time added or subtracted",
+"color": "#0d9488",
+"icon": "cal"
+},
+{
+"cat": "Calculators",
+"path": "/calorie-calculator",
+"name": "Calorie calculator",
+"desc": "Daily calories to keep, lose or gain weight",
+"color": "#16a34a",
+"icon": "heart"
+},
+{
+"cat": "Calculators",
+"path": "/due-date-calculator",
+"name": "Pregnancy due date calculator",
+"desc": "Estimated due date and current week",
+"color": "#db2777",
+"icon": "cal"
+},
+{
+"cat": "Calculators",
+"path": "/roman-numeral-converter",
+"name": "Roman numeral converter",
+"desc": "Numbers to Roman numerals and back",
+"color": "#b45309",
+"icon": "text"
+},
+{
+"cat": "Calculators",
+"path": "/marks-percentage-calculator",
+"name": "Marks percentage calculator",
+"desc": "Exam marks to percentage and grade",
+"color": "#0ea5e9",
+"icon": "pct"
+},
+{
+"cat": "Money",
+"path": "/savings",
+"name": "Savings planner",
+"desc": "Monthly saving needed for a goal",
+"color": "#2563eb",
+"icon": "chart"
+},
+{
+"cat": "Money",
+"path": "/investment",
+"name": "Monthly investment",
+"desc": "See how a monthly amount grows",
+"color": "#7c3aed",
+"icon": "up"
+},
+{
+"cat": "Money",
+"path": "/loan",
+"name": "Loan payment calculator",
+"desc": "Monthly payment (EMI) and total interest",
+"color": "#0891b2",
+"icon": "home"
+},
+{
+"cat": "Money",
+"path": "/zakat",
+"name": "Zakat calculator",
+"desc": "Zakat due on your wealth",
+"color": "#db2777",
+"icon": "plus"
+},
+{
+"cat": "Money",
+"path": "/discount-calculator",
+"name": "Discount calculator",
+"desc": "Sale price after a percentage off",
+"color": "#e5484d",
+"icon": "tag"
+},
+{
+"cat": "Money",
+"path": "/tip-calculator",
+"name": "Tip calculator",
+"desc": "Tip and split the bill",
+"color": "#f97316",
+"icon": "tag"
+},
+{
+"cat": "Money",
+"path": "/compound-interest-calculator",
+"name": "Compound interest calculator",
+"desc": "Growth with interest on interest",
+"color": "#7c3aed",
+"icon": "up"
+},
+{
+"cat": "Money",
+"path": "/simple-interest-calculator",
+"name": "Simple interest calculator",
+"desc": "Interest on the original amount only",
+"color": "#2563eb",
+"icon": "pct"
+},
+{
+"cat": "Money",
+"path": "/sales-tax-calculator",
+"name": "VAT and sales tax calculator",
+"desc": "Add or remove GST, VAT or sales tax",
+"color": "#0891b2",
+"icon": "tag"
+},
+{
+"cat": "Money",
+"path": "/salary-calculator",
+"name": "Salary to hourly calculator",
+"desc": "Convert yearly, monthly and hourly pay",
+"color": "#16a34a",
+"icon": "cash"
+},
+{
+"cat": "Money",
+"path": "/profit-margin-calculator",
+"name": "Profit margin calculator",
+"desc": "Profit and margin from cost and price",
+"color": "#16a34a",
+"icon": "up"
+},
+{
+"cat": "Money",
+"path": "/markup-calculator",
+"name": "Markup calculator",
+"desc": "Selling price from cost and markup",
+"color": "#0891b2",
+"icon": "tag"
+},
+{
+"cat": "Money",
+"path": "/break-even-calculator",
+"name": "Break-even calculator",
+"desc": "Units to sell before you make a profit",
+"color": "#e5484d",
+"icon": "chart"
+},
+{
+"cat": "Money",
+"path": "/roi-calculator",
+"name": "ROI calculator",
+"desc": "Return on investment and yearly return",
+"color": "#7c3aed",
+"icon": "up"
+},
+{
+"cat": "Money",
+"path": "/inflation-calculator",
+"name": "Inflation calculator",
+"desc": "What money will be worth in the future",
+"color": "#dc2626",
+"icon": "chart"
+},
+{
+"cat": "Money",
+"path": "/credit-card-payoff-calculator",
+"name": "Credit card payoff calculator",
+"desc": "How long to clear a card balance",
+"color": "#be185d",
+"icon": "cash"
+},
+{
+"cat": "Money",
+"path": "/fuel-cost-calculator",
+"name": "Fuel cost calculator",
+"desc": "Trip petrol cost and cost per person",
+"color": "#f97316",
+"icon": "cash"
+},
+{
+"cat": "Money",
+"path": "/budget-calculator",
+"name": "Budget planner (50/30/20)",
+"desc": "Split your income into needs, wants and savings",
+"color": "#2563eb",
+"icon": "chart"
+},
+{
+"cat": "Money",
+"path": "/commission-calculator",
+"name": "Commission calculator",
+"desc": "Sales commission at a flat or tiered rate",
+"color": "#0f766e",
+"icon": "cash"
+}
+]

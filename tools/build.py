@@ -6,6 +6,36 @@ cfg=json.load(open(S('site.json')))
 V=cfg['version']; BASE=cfg['base']
 e=lambda s:html.escape(s,quote=True)
 shutil.rmtree(D,ignore_errors=True); shutil.copytree(S('static'),D)
+TOOLS=json.load(open(S('tools.json'))); RELATED=json.load(open(S('related.json')))
+CATS=[["PDF","pdf","PDF tools","#e5484d","pdf"],["Image","image","Image tools","#16a34a","img"],["Text","text","Text tools","#f59e0b","text"],["Developer","dev","Developer tools","#7c3aed","code"],["Calculators","calc","Calculators","#2563eb","pct"],["Money","money","Money tools","#0891b2","chart"]]
+CURS=cfg['currencies']; N=len(TOOLS); YEAR=str(datetime.date.today().year)
+BY={t['path']:t for t in TOOLS}
+cj=open(S('static','common.js')).read()
+ICONS=dict(re.findall(r"(\w+): '(<[^']*)'",cj[cj.index('function toolIcon'):cj.index("}[k] || ''")]))
+def icon(k): return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS.get(k,'')+'</svg>'
+def tl(t): return f'<a class="tl" href="{t["path"]}"><i style="background:{t["color"]}">{icon(t["icon"])}</i><div><b>{e(t["name"])}</b><span>{e(t["desc"])}</span></div></a>'
+def incat(c): return [t for t in TOOLS if t['cat']==c[0]]
+def related(t):
+    c=next(c for c in CATS if c[0]==t['cat']); ids=RELATED.get(t['path'][1:],[])
+    out=[BY['/'+i] for i in ids if '/'+i in BY and '/'+i!=t['path']]
+    same=incat(c); k=same.index(t)
+    for x in same[k+1:]+same[:k]:
+        if len(out)>=6: break
+        if x not in out and x is not t: out.append(x)
+    head=c[2] if c[0]=='PDF' else c[2].lower()
+    return f'<section class="rel"><div class="sech"><h2>More {head}</h2><a href="/#{c[1]}">See all</a></div><div class="tools" id="rel">'+''.join(tl(x) for x in out[:6])+'</div></section>'
+def fill(s,path=None):
+    s=s.replace('{{N}}',str(N)).replace('{{YEAR}}',YEAR)
+    s=s.replace('<!--@DDM-->',''.join(f'<a href="/#{c[1]}"><b>{c[2]}</b> <small>{len(incat(c))}</small></a>' for c in CATS))
+    s=s.replace('<!--@CUROPTS-->',''.join(f'<option value="{k}"{" selected" if i==0 else ""}>{k}</option>' for i,k in enumerate(CURS)))
+    s=s.replace('<!--@CATGRID-->','<div class="cats" id="catgrid">'+''.join(f'<a class="cat" href="#{c[1]}"><i style="background:{c[3]}">{icon(c[4])}</i>{c[2]}<small class="note">{len(incat(c))} tools</small></a>' for c in CATS)+'</div>')
+    for c in CATS:
+        s=s.replace(f'<!--@CAT:{c[1]}-->',f'<section class="sec" id="{c[1]}"><div class="sech"><h2>{c[2]}</h2></div><div class="tools" id="t-{c[1]}">'+''.join(tl(t) for t in incat(c))+'</div></section>')
+    s=s.replace('"@ITEMLIST"',json.dumps({"@type":"ItemList","name":"CobbleKit tools","numberOfItems":N,"itemListElement":[{"@type":"ListItem","position":i+1,"name":t['name'],"url":BASE+t['path']} for i,t in enumerate(TOOLS)]},ensure_ascii=False,separators=(',',':')))
+    s=s.replace('<!--@ABOUTLIST-->','<ul>'+''.join(f'<li><b>{c[2]}:</b> '+', '.join(f'<a href="{t["path"]}">{e(t["name"])}</a>' for t in incat(c))+'.</li>' for c in CATS)+'</ul>')
+    if '<!--@REL-->' in s: s=s.replace('<!--@REL-->',related(BY[path]))
+    return s
+open(os.path.join(D,'common.js'),'w').write(cj.replace('/*@TOOLS*/',json.dumps([[t['cat'],t['path'],t['name'],t['desc'],t['color'],t['icon']] for t in TOOLS],ensure_ascii=False,separators=(',',':'))))
 header=open(S('partials','header.html')).read(); footer=open(S('partials','footer.html')).read()
 def head(m):
     t,d=e(m['title']),e(m['description']); ot=e(m.get('ogtitle',m['title']))
@@ -32,8 +62,16 @@ for f in sorted(glob.glob(S('pages','*.html'))):
     ld=''
     if body.startswith('<script type="application/ld+json">'):
         i=body.index('</script>\n')+10; ld=body[:i]; body=body[i:]
+    path=(m.get('canonical') or '').replace(BASE,'') or None
     out=head(m)+ld+'</head>\n<body>\n'+header+'\n'+body+footer+'\n'
     out+=f'<script src="/common.js?v={V}"></script>\n'+''.join(f'<script src="{vsrc(s)}"></script>\n' for s in m['scripts'])+'</body>\n</html>\n'
+    out=fill(out,path)
+    assert '<!--@' not in out and '{{' not in out, f
     open(os.path.join(D,os.path.basename(f)),'w',encoding='utf-8').write(out)
     pages.append(m)
+sm=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+today=cfg.get('lastmod') or datetime.date.today().isoformat()
+for m in pages:
+    if m.get('canonical') and 'noindex' not in (m.get('robots') or ''): sm.append(f'<url><loc>{m["canonical"]}</loc><lastmod>{today}</lastmod></url>')
+open(os.path.join(D,'sitemap.xml'),'w').write('\n'.join(sm)+'\n</urlset>\n')
 print('built',len(pages),'pages, version',V)

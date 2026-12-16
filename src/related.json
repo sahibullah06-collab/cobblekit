@@ -1,0 +1,788 @@
+{
+ "pdf-reader": [
+  "jpg-to-pdf",
+  "pdf-to-jpg",
+  "pdf-to-text",
+  "pdf-to-excel",
+  "excel-to-pdf",
+  "compress-pdf"
+ ],
+ "pdf-to-excel": [
+  "pdf-reader",
+  "jpg-to-pdf",
+  "pdf-to-jpg",
+  "pdf-to-text",
+  "excel-to-pdf",
+  "compress-pdf"
+ ],
+ "excel-to-pdf": [
+  "pdf-to-excel",
+  "pdf-reader",
+  "jpg-to-pdf",
+  "pdf-to-jpg",
+  "pdf-to-text",
+  "compress-pdf"
+ ],
+ "merge-pdf": [
+  "split-pdf",
+  "extract-pdf-pages",
+  "delete-pdf-pages",
+  "reverse-pdf",
+  "rotate-pdf",
+  "add-page-numbers"
+ ],
+ "split-pdf": [
+  "merge-pdf",
+  "watermark-pdf",
+  "crop-pdf",
+  "grayscale-pdf",
+  "pdf-metadata-editor",
+  "extract-pdf-pages"
+ ],
+ "rotate-pdf": [
+  "merge-pdf",
+  "split-pdf",
+  "delete-pdf-pages",
+  "reverse-pdf",
+  "add-page-numbers",
+  "watermark-pdf"
+ ],
+ "delete-pdf-pages": [
+  "rotate-pdf",
+  "crop-pdf",
+  "grayscale-pdf",
+  "pdf-metadata-editor",
+  "merge-pdf",
+  "split-pdf"
+ ],
+ "extract-pdf-pages": [
+  "delete-pdf-pages",
+  "reverse-pdf",
+  "rotate-pdf",
+  "add-page-numbers",
+  "watermark-pdf",
+  "crop-pdf"
+ ],
+ "add-page-numbers": [
+  "extract-pdf-pages",
+  "grayscale-pdf",
+  "pdf-metadata-editor",
+  "merge-pdf",
+  "split-pdf",
+  "delete-pdf-pages"
+ ],
+ "watermark-pdf": [
+  "extract-pdf-pages",
+  "reverse-pdf",
+  "rotate-pdf",
+  "add-page-numbers",
+  "crop-pdf",
+  "compress-pdf"
+ ],
+ "jpg-to-pdf": [
+  "pdf-to-excel",
+  "excel-to-pdf",
+  "pdf-reader",
+  "pdf-to-jpg",
+  "pdf-to-text",
+  "compress-pdf"
+ ],
+ "pdf-to-jpg": [
+  "jpg-to-pdf",
+  "pdf-to-excel",
+  "excel-to-pdf",
+  "pdf-reader",
+  "pdf-to-text",
+  "compress-pdf"
+ ],
+ "pdf-to-text": [
+  "jpg-to-pdf",
+  "pdf-to-jpg",
+  "pdf-to-excel",
+  "excel-to-pdf",
+  "pdf-reader",
+  "compress-pdf"
+ ],
+ "compress-pdf": [
+  "watermark-pdf",
+  "grayscale-pdf",
+  "pdf-metadata-editor",
+  "merge-pdf",
+  "split-pdf",
+  "extract-pdf-pages"
+ ],
+ "pdf-metadata-editor": [
+  "delete-pdf-pages",
+  "reverse-pdf",
+  "rotate-pdf",
+  "add-page-numbers",
+  "watermark-pdf",
+  "crop-pdf"
+ ],
+ "reverse-pdf": [
+  "grayscale-pdf",
+  "pdf-metadata-editor",
+  "merge-pdf",
+  "split-pdf",
+  "extract-pdf-pages",
+  "delete-pdf-pages"
+ ],
+ "crop-pdf": [
+  "reverse-pdf",
+  "rotate-pdf",
+  "add-page-numbers",
+  "watermark-pdf",
+  "grayscale-pdf",
+  "pdf-metadata-editor"
+ ],
+ "grayscale-pdf": [
+  "crop-pdf",
+  "merge-pdf",
+  "split-pdf",
+  "extract-pdf-pages",
+  "delete-pdf-pages",
+  "reverse-pdf"
+ ],
+ "image-compressor": [
+  "image-resizer",
+  "crop-image",
+  "circle-crop",
+  "rotate-image",
+  "image-converter",
+  "svg-to-png"
+ ],
+ "image-resizer": [
+  "image-compressor",
+  "favicon-generator",
+  "crop-image",
+  "circle-crop",
+  "rotate-image",
+  "image-converter"
+ ],
+ "image-converter": [
+  "image-compressor",
+  "image-resizer",
+  "svg-to-png",
+  "favicon-generator",
+  "crop-image",
+  "circle-crop"
+ ],
+ "rotate-image": [
+  "image-compressor",
+  "image-resizer",
+  "image-converter",
+  "svg-to-png",
+  "favicon-generator",
+  "crop-image"
+ ],
+ "image-filters": [
+  "watermark-image",
+  "combine-images",
+  "image-color-picker",
+  "remove-exif",
+  "image-to-base64",
+  "color-converter"
+ ],
+ "image-to-base64": [
+  "image-filters",
+  "watermark-image",
+  "combine-images",
+  "image-color-picker",
+  "remove-exif",
+  "color-converter"
+ ],
+ "crop-image": [
+  "rotate-image",
+  "image-compressor",
+  "image-resizer",
+  "circle-crop",
+  "image-converter",
+  "svg-to-png"
+ ],
+ "watermark-image": [
+  "image-filters",
+  "image-to-base64",
+  "combine-images",
+  "image-color-picker",
+  "remove-exif",
+  "color-converter"
+ ],
+ "image-color-picker": [
+  "image-filters",
+  "watermark-image",
+  "image-to-base64",
+  "combine-images",
+  "remove-exif",
+  "color-converter"
+ ],
+ "favicon-generator": [
+  "rotate-image",
+  "image-compressor",
+  "image-resizer",
+  "crop-image",
+  "circle-crop",
+  "image-converter"
+ ],
+ "circle-crop": [
+  "favicon-generator",
+  "rotate-image",
+  "svg-to-png",
+  "image-compressor",
+  "image-resizer",
+  "crop-image"
+ ],
+ "combine-images": [
+  "image-filters",
+  "watermark-image",
+  "image-color-picker",
+  "image-to-base64",
+  "remove-exif",
+  "color-converter"
+ ],
+ "svg-to-png": [
+  "favicon-generator",
+  "circle-crop",
+  "rotate-image",
+  "image-converter",
+  "image-compressor",
+  "image-resizer"
+ ],
+ "remove-exif": [
+  "image-filters",
+  "watermark-image",
+  "combine-images",
+  "image-color-picker",
+  "image-to-base64",
+  "color-converter"
+ ],
+ "word-counter": [
+  "case-converter",
+  "remove-line-breaks",
+  "remove-extra-spaces",
+  "find-and-replace",
+  "text-compare",
+  "text-to-speech"
+ ],
+ "case-converter": [
+  "word-counter",
+  "remove-line-breaks",
+  "remove-extra-spaces",
+  "find-and-replace",
+  "text-compare",
+  "text-to-speech"
+ ],
+ "remove-line-breaks": [
+  "word-counter",
+  "case-converter",
+  "remove-extra-spaces",
+  "find-and-replace",
+  "text-compare",
+  "text-to-speech"
+ ],
+ "find-and-replace": [
+  "word-counter",
+  "case-converter",
+  "remove-line-breaks",
+  "remove-extra-spaces",
+  "text-compare",
+  "text-to-speech"
+ ],
+ "sort-lines": [
+  "remove-duplicate-lines",
+  "add-line-numbers",
+  "extract-emails",
+  "text-repeater",
+  "reverse-text",
+  "fancy-text-generator"
+ ],
+ "remove-duplicate-lines": [
+  "sort-lines",
+  "lorem-ipsum-generator",
+  "slug-generator",
+  "add-line-numbers",
+  "extract-emails",
+  "text-repeater"
+ ],
+ "lorem-ipsum-generator": [
+  "sort-lines",
+  "remove-duplicate-lines",
+  "reverse-text",
+  "fancy-text-generator",
+  "slug-generator",
+  "add-line-numbers"
+ ],
+ "text-to-speech": [
+  "word-counter",
+  "case-converter",
+  "remove-line-breaks",
+  "find-and-replace",
+  "remove-extra-spaces",
+  "text-compare"
+ ],
+ "text-compare": [
+  "word-counter",
+  "case-converter",
+  "remove-line-breaks",
+  "find-and-replace",
+  "text-to-speech",
+  "remove-extra-spaces"
+ ],
+ "reverse-text": [
+  "lorem-ipsum-generator",
+  "sort-lines",
+  "remove-duplicate-lines",
+  "extract-emails",
+  "text-repeater",
+  "fancy-text-generator"
+ ],
+ "slug-generator": [
+  "reverse-text",
+  "lorem-ipsum-generator",
+  "sort-lines",
+  "remove-duplicate-lines",
+  "add-line-numbers",
+  "extract-emails"
+ ],
+ "remove-extra-spaces": [
+  "word-counter",
+  "case-converter",
+  "remove-line-breaks",
+  "find-and-replace",
+  "text-compare",
+  "text-to-speech"
+ ],
+ "add-line-numbers": [
+  "slug-generator",
+  "text-repeater",
+  "reverse-text",
+  "fancy-text-generator",
+  "lorem-ipsum-generator",
+  "sort-lines"
+ ],
+ "fancy-text-generator": [
+  "slug-generator",
+  "remove-duplicate-lines",
+  "add-line-numbers",
+  "extract-emails",
+  "text-repeater",
+  "reverse-text"
+ ],
+ "text-repeater": [
+  "fancy-text-generator",
+  "lorem-ipsum-generator",
+  "slug-generator",
+  "sort-lines",
+  "remove-duplicate-lines",
+  "add-line-numbers"
+ ],
+ "random-picker": [
+  "uuid-generator",
+  "password-generator",
+  "hash-generator",
+  "qr-code-generator",
+  "timestamp-converter",
+  "number-base-converter"
+ ],
+ "extract-emails": [
+  "text-repeater",
+  "reverse-text",
+  "fancy-text-generator",
+  "lorem-ipsum-generator",
+  "slug-generator",
+  "sort-lines"
+ ],
+ "json-formatter": [
+  "csv-to-json",
+  "json-to-csv",
+  "jwt-decoder",
+  "base64-encode-decode",
+  "url-encode-decode",
+  "html-entities"
+ ],
+ "base64-encode-decode": [
+  "json-formatter",
+  "markdown-to-html",
+  "css-minifier",
+  "regex-tester",
+  "csv-to-json",
+  "json-to-csv"
+ ],
+ "url-encode-decode": [
+  "json-formatter",
+  "jwt-decoder",
+  "base64-encode-decode",
+  "html-entities",
+  "markdown-to-html",
+  "css-minifier"
+ ],
+ "password-generator": [
+  "random-number-generator",
+  "random-picker",
+  "uuid-generator",
+  "hash-generator",
+  "qr-code-generator",
+  "timestamp-converter"
+ ],
+ "uuid-generator": [
+  "password-generator",
+  "number-base-converter",
+  "random-number-generator",
+  "random-picker",
+  "hash-generator",
+  "qr-code-generator"
+ ],
+ "qr-code-generator": [
+  "uuid-generator",
+  "password-generator",
+  "timestamp-converter",
+  "number-base-converter",
+  "random-number-generator",
+  "random-picker"
+ ],
+ "hash-generator": [
+  "uuid-generator",
+  "password-generator",
+  "qr-code-generator",
+  "timestamp-converter",
+  "number-base-converter",
+  "random-number-generator"
+ ],
+ "color-converter": [
+  "hash-generator",
+  "random-picker",
+  "uuid-generator",
+  "password-generator",
+  "qr-code-generator",
+  "timestamp-converter"
+ ],
+ "markdown-to-html": [
+  "url-encode-decode",
+  "regex-tester",
+  "json-formatter",
+  "csv-to-json",
+  "json-to-csv",
+  "jwt-decoder"
+ ],
+ "html-entities": [
+  "base64-encode-decode",
+  "url-encode-decode",
+  "markdown-to-html",
+  "css-minifier",
+  "regex-tester",
+  "json-formatter"
+ ],
+ "jwt-decoder": [
+  "html-entities",
+  "csv-to-json",
+  "json-to-csv",
+  "base64-encode-decode",
+  "url-encode-decode",
+  "markdown-to-html"
+ ],
+ "timestamp-converter": [
+  "age-calculator",
+  "date-difference-calculator",
+  "time-calculator",
+  "due-date-calculator",
+  "hash-generator",
+  "number-base-converter"
+ ],
+ "number-base-converter": [
+  "percentage-calculator",
+  "fraction-calculator",
+  "average-calculator",
+  "online-calculator",
+  "unit-converter",
+  "roman-numeral-converter"
+ ],
+ "regex-tester": [
+  "jwt-decoder",
+  "html-entities",
+  "css-minifier",
+  "json-formatter",
+  "csv-to-json",
+  "json-to-csv"
+ ],
+ "csv-to-json": [
+  "regex-tester",
+  "jwt-decoder",
+  "base64-encode-decode",
+  "url-encode-decode",
+  "html-entities",
+  "markdown-to-html"
+ ],
+ "json-to-csv": [
+  "css-minifier",
+  "regex-tester",
+  "json-formatter",
+  "csv-to-json",
+  "jwt-decoder",
+  "base64-encode-decode"
+ ],
+ "css-minifier": [
+  "json-to-csv",
+  "url-encode-decode",
+  "html-entities",
+  "markdown-to-html",
+  "regex-tester",
+  "json-formatter"
+ ],
+ "percentage-calculator": [
+  "gpa-calculator",
+  "marks-percentage-calculator",
+  "fraction-calculator",
+  "average-calculator",
+  "online-calculator",
+  "unit-converter"
+ ],
+ "age-calculator": [
+  "bmi-calculator",
+  "calorie-calculator",
+  "date-difference-calculator",
+  "time-calculator",
+  "due-date-calculator",
+  "timestamp-converter"
+ ],
+ "bmi-calculator": [
+  "calorie-calculator",
+  "age-calculator",
+  "due-date-calculator"
+ ],
+ "date-difference-calculator": [
+  "age-calculator",
+  "time-calculator",
+  "due-date-calculator",
+  "timestamp-converter"
+ ],
+ "unit-converter": [
+  "fuel-cost-calculator",
+  "tip-calculator",
+  "discount-calculator",
+  "budget-calculator",
+  "percentage-calculator",
+  "roman-numeral-converter"
+ ],
+ "average-calculator": [
+  "gpa-calculator",
+  "marks-percentage-calculator",
+  "percentage-calculator",
+  "fraction-calculator",
+  "online-calculator",
+  "unit-converter"
+ ],
+ "gpa-calculator": [
+  "marks-percentage-calculator",
+  "average-calculator",
+  "percentage-calculator",
+  "fraction-calculator"
+ ],
+ "fraction-calculator": [
+  "roman-numeral-converter",
+  "gpa-calculator",
+  "average-calculator",
+  "online-calculator",
+  "unit-converter",
+  "marks-percentage-calculator"
+ ],
+ "online-calculator": [
+  "roman-numeral-converter",
+  "percentage-calculator",
+  "fraction-calculator",
+  "average-calculator",
+  "unit-converter",
+  "random-number-generator"
+ ],
+ "random-number-generator": [
+  "random-picker",
+  "online-calculator",
+  "roman-numeral-converter",
+  "uuid-generator",
+  "password-generator",
+  "hash-generator"
+ ],
+ "time-calculator": [
+  "salary-calculator",
+  "commission-calculator",
+  "sales-tax-calculator",
+  "budget-calculator",
+  "tip-calculator",
+  "discount-calculator"
+ ],
+ "calorie-calculator": [
+  "bmi-calculator",
+  "age-calculator",
+  "due-date-calculator"
+ ],
+ "due-date-calculator": [
+  "date-difference-calculator",
+  "bmi-calculator",
+  "calorie-calculator",
+  "time-calculator",
+  "age-calculator",
+  "timestamp-converter"
+ ],
+ "roman-numeral-converter": [
+  "percentage-calculator",
+  "fraction-calculator",
+  "average-calculator",
+  "online-calculator",
+  "unit-converter",
+  "random-number-generator"
+ ],
+ "marks-percentage-calculator": [
+  "gpa-calculator",
+  "percentage-calculator",
+  "average-calculator",
+  "fraction-calculator"
+ ],
+ "savings": [
+  "loan",
+  "credit-card-payoff-calculator",
+  "simple-interest-calculator",
+  "compound-interest-calculator",
+  "inflation-calculator",
+  "investment"
+ ],
+ "investment": [
+  "savings",
+  "roi-calculator",
+  "zakat",
+  "compound-interest-calculator",
+  "inflation-calculator",
+  "simple-interest-calculator"
+ ],
+ "loan": [
+  "credit-card-payoff-calculator",
+  "savings",
+  "simple-interest-calculator",
+  "compound-interest-calculator",
+  "budget-calculator",
+  "inflation-calculator"
+ ],
+ "zakat": [
+  "investment",
+  "roi-calculator",
+  "savings",
+  "compound-interest-calculator",
+  "inflation-calculator",
+  "simple-interest-calculator"
+ ],
+ "discount-calculator": [
+  "profit-margin-calculator",
+  "markup-calculator",
+  "break-even-calculator",
+  "salary-calculator",
+  "commission-calculator",
+  "sales-tax-calculator"
+ ],
+ "tip-calculator": [
+  "fuel-cost-calculator",
+  "salary-calculator",
+  "commission-calculator",
+  "discount-calculator",
+  "sales-tax-calculator",
+  "budget-calculator"
+ ],
+ "compound-interest-calculator": [
+  "loan",
+  "credit-card-payoff-calculator",
+  "investment",
+  "roi-calculator",
+  "savings",
+  "simple-interest-calculator"
+ ],
+ "simple-interest-calculator": [
+  "loan",
+  "credit-card-payoff-calculator",
+  "investment",
+  "roi-calculator",
+  "compound-interest-calculator",
+  "budget-calculator"
+ ],
+ "sales-tax-calculator": [
+  "profit-margin-calculator",
+  "markup-calculator",
+  "break-even-calculator",
+  "tip-calculator",
+  "salary-calculator",
+  "commission-calculator"
+ ],
+ "salary-calculator": [
+  "tip-calculator",
+  "discount-calculator",
+  "sales-tax-calculator",
+  "commission-calculator",
+  "time-calculator",
+  "budget-calculator"
+ ],
+ "profit-margin-calculator": [
+  "markup-calculator",
+  "break-even-calculator",
+  "roi-calculator",
+  "discount-calculator",
+  "sales-tax-calculator",
+  "commission-calculator"
+ ],
+ "markup-calculator": [
+  "profit-margin-calculator",
+  "break-even-calculator",
+  "roi-calculator",
+  "discount-calculator",
+  "sales-tax-calculator",
+  "commission-calculator"
+ ],
+ "break-even-calculator": [
+  "profit-margin-calculator",
+  "markup-calculator",
+  "roi-calculator",
+  "discount-calculator",
+  "sales-tax-calculator",
+  "commission-calculator"
+ ],
+ "roi-calculator": [
+  "investment",
+  "savings",
+  "inflation-calculator",
+  "profit-margin-calculator",
+  "markup-calculator",
+  "break-even-calculator"
+ ],
+ "inflation-calculator": [
+  "loan",
+  "credit-card-payoff-calculator",
+  "simple-interest-calculator",
+  "compound-interest-calculator",
+  "savings",
+  "investment"
+ ],
+ "credit-card-payoff-calculator": [
+  "loan",
+  "inflation-calculator",
+  "simple-interest-calculator",
+  "compound-interest-calculator",
+  "budget-calculator",
+  "savings"
+ ],
+ "fuel-cost-calculator": [
+  "tip-calculator",
+  "unit-converter",
+  "discount-calculator",
+  "budget-calculator"
+ ],
+ "budget-calculator": [
+  "fuel-cost-calculator",
+  "salary-calculator",
+  "loan",
+  "credit-card-payoff-calculator",
+  "tip-calculator",
+  "time-calculator"
+ ],
+ "commission-calculator": [
+  "salary-calculator",
+  "profit-margin-calculator",
+  "markup-calculator",
+  "break-even-calculator",
+  "tip-calculator",
+  "time-calculator"
+ ]
+}
