@@ -1,1 +1,1 @@
-{"version":"11","base":"https://cobblekit.com","currencies":["USD","CAD","GBP","EUR","AED","SAR","PKR","INR","CNY"],"lastmod":"2026-12-16"}
+{"version": "12", "base": "https://cobblekit.com", "currencies": ["USD", "GBP", "CAD", "EUR", "AUD", "AED", "SAR", "PKR", "INR", "CNY"], "lastmod": "2026-12-16"}

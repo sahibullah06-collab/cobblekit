@@ -1,7 +1,18 @@
 const SITE = 'CobbleKit';
-const CUR = {USD:['$','en-US','US dollar'],CAD:['CA$','en-CA','Canadian dollar'],GBP:['£','en-GB','British pound'],EUR:['€','en-IE','Euro'],AED:['AED ','en-US','UAE dirham'],SAR:['SAR ','en-US','Saudi riyal'],PKR:['Rs ','en-IN','Pakistani rupee'],INR:['₹','en-IN','Indian rupee'],CNY:['CN¥','en-US','Chinese yuan']};
+const CUR = {USD:['$','en-US','US dollar'],GBP:['£','en-GB','British pound'],CAD:['CA$','en-CA','Canadian dollar'],EUR:['€','en-IE','Euro'],AUD:['A$','en-AU','Australian dollar'],AED:['AED ','en-US','UAE dirham'],SAR:['SAR ','en-US','Saudi riyal'],PKR:['Rs ','en-IN','Pakistani rupee'],INR:['₹','en-IN','Indian rupee'],CNY:['CN¥','en-US','Chinese yuan']};
 let curCode = 'USD';
-try { const s = localStorage.getItem('ck:cur'); if (CUR[s]) curCode = s; } catch (e) {}
+try {
+  const s = localStorage.getItem('ck:cur');
+  if (CUR[s]) curCode = s;
+  else {
+    // First visit: guess from the browser's language and region, e.g. en-GB -> GBP. Nothing is sent anywhere.
+    const reg = ((navigator.languages && navigator.languages[0]) || navigator.language || '').split('-')[1] || '';
+    const map = { GB: 'GBP', UK: 'GBP', CA: 'CAD', AU: 'AUD', IE: 'EUR', DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR', NL: 'EUR', BE: 'EUR', AT: 'EUR', PT: 'EUR', FI: 'EUR', AE: 'AED', SA: 'SAR', PK: 'PKR', IN: 'INR', CN: 'CNY' };
+    if (map[reg.toUpperCase()]) curCode = map[reg.toUpperCase()];
+  }
+} catch (e) {}
+const PAGE_CUR = document.documentElement.dataset.cur || '';
+if (CUR[PAGE_CUR]) curCode = PAGE_CUR;
 // [category, url, name, short description, color, icon]
 const TOOLS = /*@TOOLS*/;
 // [category, section id, menu name, color, icon]
@@ -52,6 +63,7 @@ function toolIcon(k) {
     speech: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/>', pct: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', heart: '<path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 018 2.5C20 15.4 12 20 12 20z"/>',
     swap: '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>', tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+    car: '<path d="M5 17h14M3 17v-4l2-5h14l2 5v4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M3 13h18"/>',
     cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>'
   }[k] || '';
   return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -112,7 +124,7 @@ function remember(ids, onChange) {
   showSample(!Object.keys(saved).length);
   if (panel) {
     const p = document.createElement('p'); p.className = 'store';
-    p.innerHTML = (tool[0] === 'Money' ? 'The currency menu changes the symbol only. Amounts are not converted. ' : '') + 'Your entries are saved in this browser only, so they are here next time. They are not sent to us. <button type="button" class="linkbtn">Clear saved data</button>';
+    p.innerHTML = (tool[0] === 'Money' && !PAGE_CUR ? 'The currency menu changes the symbol only. Amounts are not converted. ' : '') + 'Your entries are saved in this browser only, so they are here next time. They are not sent to us. <button type="button" class="linkbtn">Clear saved data</button>';
     p.querySelector('button').addEventListener('click', () => {
       try { localStorage.removeItem(key); } catch (e) {}
       saved = {};
@@ -327,6 +339,7 @@ function attachSearch(inp, box) {
   if (cs) {
     cs.setAttribute('aria-label', 'Currency symbol (display only, amounts are not converted)');
     cs.title = 'Changes the currency symbol and number style only. Amounts are not converted.';
+    if (PAGE_CUR) { cs.value = PAGE_CUR; cs.disabled = true; cs.title = 'This calculator uses ' + CUR[PAGE_CUR][2] + 's because it follows that country\'s tax rules.'; }
     cs.addEventListener('change', e => { e.stopImmediatePropagation(); curCode = e.target.value; try { localStorage.setItem('ck:cur', curCode); } catch (x) {} paintCurrency(); RECALC.forEach(f => f()); }, true);
   }
   paintCurrency();

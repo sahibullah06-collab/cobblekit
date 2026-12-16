@@ -652,12 +652,12 @@
   "simple-interest-calculator"
  ],
  "loan": [
+  "mortgage-calculator",
+  "auto-loan-calculator",
   "credit-card-payoff-calculator",
   "savings",
   "simple-interest-calculator",
-  "compound-interest-calculator",
-  "budget-calculator",
-  "inflation-calculator"
+  "compound-interest-calculator"
  ],
  "zakat": [
   "investment",
@@ -708,12 +708,12 @@
   "commission-calculator"
  ],
  "salary-calculator": [
+  "paycheck-calculator",
+  "take-home-pay-calculator-uk",
   "tip-calculator",
   "discount-calculator",
   "sales-tax-calculator",
-  "commission-calculator",
-  "time-calculator",
-  "budget-calculator"
+  "commission-calculator"
  ],
  "profit-margin-calculator": [
   "markup-calculator",
@@ -784,5 +784,37 @@
   "break-even-calculator",
   "tip-calculator",
   "time-calculator"
+ ],
+ "mortgage-calculator": [
+  "loan",
+  "auto-loan-calculator",
+  "paycheck-calculator",
+  "compound-interest-calculator",
+  "budget-calculator",
+  "inflation-calculator"
+ ],
+ "auto-loan-calculator": [
+  "loan",
+  "mortgage-calculator",
+  "sales-tax-calculator",
+  "credit-card-payoff-calculator",
+  "paycheck-calculator",
+  "fuel-cost-calculator"
+ ],
+ "paycheck-calculator": [
+  "salary-calculator",
+  "take-home-pay-calculator-uk",
+  "budget-calculator",
+  "mortgage-calculator",
+  "tip-calculator",
+  "percentage-calculator"
+ ],
+ "take-home-pay-calculator-uk": [
+  "paycheck-calculator",
+  "salary-calculator",
+  "budget-calculator",
+  "mortgage-calculator",
+  "sales-tax-calculator",
+  "compound-interest-calculator"
  ]
 }

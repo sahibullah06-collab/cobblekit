@@ -649,6 +649,78 @@
 },
 {
 "cat": "Money",
+"path": "/mortgage-calculator",
+"name": "Mortgage calculator",
+"desc": "House payment with tax, insurance and PMI",
+"color": "#16a34a",
+"icon": "home"
+},
+{
+"cat": "Money",
+"path": "/loan",
+"name": "Loan payment calculator",
+"desc": "Monthly payment and total interest",
+"color": "#0891b2",
+"icon": "home"
+},
+{
+"cat": "Money",
+"path": "/auto-loan-calculator",
+"name": "Auto loan calculator",
+"desc": "Car payment with trade-in and sales tax",
+"color": "#2563eb",
+"icon": "car"
+},
+{
+"cat": "Money",
+"path": "/paycheck-calculator",
+"name": "Paycheck calculator (US)",
+"desc": "Take-home pay after federal tax and FICA",
+"color": "#0f766e",
+"icon": "cash"
+},
+{
+"cat": "Money",
+"path": "/take-home-pay-calculator-uk",
+"name": "UK take-home pay calculator",
+"desc": "Salary after income tax, NI and student loan",
+"color": "#7c3aed",
+"icon": "cash"
+},
+{
+"cat": "Money",
+"path": "/salary-calculator",
+"name": "Salary to hourly calculator",
+"desc": "Convert yearly, monthly and hourly pay",
+"color": "#16a34a",
+"icon": "cash"
+},
+{
+"cat": "Money",
+"path": "/sales-tax-calculator",
+"name": "Sales tax and VAT calculator",
+"desc": "US state sales tax, UK VAT and Canada GST/HST",
+"color": "#0891b2",
+"icon": "tag"
+},
+{
+"cat": "Money",
+"path": "/credit-card-payoff-calculator",
+"name": "Credit card payoff calculator",
+"desc": "How long to clear a card balance",
+"color": "#be185d",
+"icon": "cash"
+},
+{
+"cat": "Money",
+"path": "/compound-interest-calculator",
+"name": "Compound interest calculator",
+"desc": "Growth with interest on interest",
+"color": "#7c3aed",
+"icon": "up"
+},
+{
+"cat": "Money",
 "path": "/savings",
 "name": "Savings planner",
 "desc": "Monthly saving needed for a goal",
@@ -665,27 +737,11 @@
 },
 {
 "cat": "Money",
-"path": "/loan",
-"name": "Loan payment calculator",
-"desc": "Monthly payment (EMI) and total interest",
-"color": "#0891b2",
-"icon": "home"
-},
-{
-"cat": "Money",
-"path": "/zakat",
-"name": "Zakat calculator",
-"desc": "Zakat due on your wealth",
-"color": "#db2777",
-"icon": "plus"
-},
-{
-"cat": "Money",
-"path": "/discount-calculator",
-"name": "Discount calculator",
-"desc": "Sale price after a percentage off",
-"color": "#e5484d",
-"icon": "tag"
+"path": "/budget-calculator",
+"name": "Budget planner (50/30/20)",
+"desc": "Split your income into needs, wants and savings",
+"color": "#2563eb",
+"icon": "chart"
 },
 {
 "cat": "Money",
@@ -697,11 +753,11 @@
 },
 {
 "cat": "Money",
-"path": "/compound-interest-calculator",
-"name": "Compound interest calculator",
-"desc": "Growth with interest on interest",
-"color": "#7c3aed",
-"icon": "up"
+"path": "/discount-calculator",
+"name": "Discount calculator",
+"desc": "Sale price after a percentage off",
+"color": "#e5484d",
+"icon": "tag"
 },
 {
 "cat": "Money",
@@ -713,19 +769,19 @@
 },
 {
 "cat": "Money",
-"path": "/sales-tax-calculator",
-"name": "VAT and sales tax calculator",
-"desc": "Add or remove GST, VAT or sales tax",
-"color": "#0891b2",
-"icon": "tag"
+"path": "/inflation-calculator",
+"name": "Inflation calculator",
+"desc": "What money will be worth in the future",
+"color": "#dc2626",
+"icon": "chart"
 },
 {
 "cat": "Money",
-"path": "/salary-calculator",
-"name": "Salary to hourly calculator",
-"desc": "Convert yearly, monthly and hourly pay",
-"color": "#16a34a",
-"icon": "cash"
+"path": "/roi-calculator",
+"name": "ROI calculator",
+"desc": "Return on investment and yearly return",
+"color": "#7c3aed",
+"icon": "up"
 },
 {
 "cat": "Money",
@@ -753,50 +809,26 @@
 },
 {
 "cat": "Money",
-"path": "/roi-calculator",
-"name": "ROI calculator",
-"desc": "Return on investment and yearly return",
-"color": "#7c3aed",
-"icon": "up"
-},
-{
-"cat": "Money",
-"path": "/inflation-calculator",
-"name": "Inflation calculator",
-"desc": "What money will be worth in the future",
-"color": "#dc2626",
-"icon": "chart"
-},
-{
-"cat": "Money",
-"path": "/credit-card-payoff-calculator",
-"name": "Credit card payoff calculator",
-"desc": "How long to clear a card balance",
-"color": "#be185d",
+"path": "/commission-calculator",
+"name": "Commission calculator",
+"desc": "Sales commission at a flat or tiered rate",
+"color": "#0f766e",
 "icon": "cash"
 },
 {
 "cat": "Money",
 "path": "/fuel-cost-calculator",
 "name": "Fuel cost calculator",
-"desc": "Trip petrol cost and cost per person",
+"desc": "Trip gas cost in MPG or litres",
 "color": "#f97316",
 "icon": "cash"
 },
 {
 "cat": "Money",
-"path": "/budget-calculator",
-"name": "Budget planner (50/30/20)",
-"desc": "Split your income into needs, wants and savings",
-"color": "#2563eb",
-"icon": "chart"
-},
-{
-"cat": "Money",
-"path": "/commission-calculator",
-"name": "Commission calculator",
-"desc": "Sales commission at a flat or tiered rate",
-"color": "#0f766e",
-"icon": "cash"
+"path": "/zakat",
+"name": "Zakat calculator",
+"desc": "Zakat due on your wealth",
+"color": "#db2777",
+"icon": "plus"
 }
 ]

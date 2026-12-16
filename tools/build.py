@@ -39,7 +39,7 @@ open(os.path.join(D,'common.js'),'w').write(cj.replace('/*@TOOLS*/',json.dumps([
 header=open(S('partials','header.html')).read(); footer=open(S('partials','footer.html')).read()
 def head(m):
     t,d=e(m['title']),e(m['description']); ot=e(m.get('ogtitle',m['title']))
-    o=['<!DOCTYPE html>','<html lang="en" dir="ltr">','<head>','<meta charset="utf-8">',
+    o=['<!DOCTYPE html>',('<html lang="en" dir="ltr" data-cur="'+m['cur']+'">' if m.get('cur') else '<html lang="en" dir="ltr">'),'<head>','<meta charset="utf-8">',
        '<meta name="viewport" content="width=device-width,initial-scale=1">',f'<title>{t}</title>',
        f'<meta name="description" content="{d}">']
     if m.get('robots') and not m.get('canonical'): o.append(f'<meta name="robots" content="{m["robots"]}">')
@@ -54,6 +54,15 @@ def head(m):
         f'<meta name="twitter:image" content="{BASE}/og.png">','<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>','',
         f'<link rel="stylesheet" href="/site.css?v={V}">']
     return '\n'.join(o)+'\n'
+def toolld(m,body,t):
+    c=next(c for c in CATS if c[0]==t['cat']); url=BASE+t['path']
+    g=[{"@type":"WebApplication","name":t['name'],"url":url,"description":m['description'],"applicationCategory":m.get('appcat','UtilitiesApplication'),"operatingSystem":"Any (runs in a web browser)","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":c[2],"item":BASE+"/#"+c[1]},{"@type":"ListItem","position":3,"name":t['name'],"item":url}]}]
+    qa=re.findall(r'<details><summary>(.*?)</summary>(.*?)</details>',body,re.S)
+    if qa:
+        txt=lambda h:html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',h))).strip()
+        g.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":txt(q),"acceptedAnswer":{"@type":"Answer","text":txt(a)}} for q,a in qa]})
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False,separators=(',',':'))+'</script>\n'
 def vsrc(s): return s+('?v='+V if s.startswith('/js/') else '')
 pages=[]
 for f in sorted(glob.glob(S('pages','*.html'))):
@@ -63,6 +72,7 @@ for f in sorted(glob.glob(S('pages','*.html'))):
     if body.startswith('<script type="application/ld+json">'):
         i=body.index('</script>\n')+10; ld=body[:i]; body=body[i:]
     path=(m.get('canonical') or '').replace(BASE,'') or None
+    if not ld and path in BY: ld=toolld(m,body,BY[path])
     out=head(m)+ld+'</head>\n<body>\n'+header+'\n'+body+footer+'\n'
     out+=f'<script src="/common.js?v={V}"></script>\n'+''.join(f'<script src="{vsrc(s)}"></script>\n' for s in m['scripts'])+'</body>\n</html>\n'
     out=fill(out,path)
