@@ -642,8 +642,8 @@
 {
 "cat": "Calculators",
 "path": "/marks-percentage-calculator",
-"name": "Marks percentage calculator",
-"desc": "Exam marks to percentage and grade",
+"name": "Grade calculator (test score)",
+"desc": "Score to percentage and letter grade",
 "color": "#0ea5e9",
 "icon": "pct"
 },
