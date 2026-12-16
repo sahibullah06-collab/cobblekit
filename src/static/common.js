@@ -347,3 +347,10 @@ function attachSearch(inp, box) {
   // header search icon: on the home page focus the search box instead of jumping under the header
   window.addEventListener('hashchange', () => { if (location.hash === '#search' && $('hs')) $('hs').focus({ preventScroll: false }); });
 })();
+
+// Remember the last tools this visitor opened (kept only in this browser) for the "Recently used" row on the home page
+(() => {
+  const here = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+  if (!TOOLS.some(t => t[1] === here)) return;
+  try { const r = JSON.parse(localStorage.getItem('ck:recent') || '[]').filter(x => x !== here); r.unshift(here); localStorage.setItem('ck:recent', JSON.stringify(r.slice(0, 8))); } catch (e) {}
+})();

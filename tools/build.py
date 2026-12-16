@@ -11,6 +11,7 @@ CATS=[["PDF","pdf","PDF tools","#e5484d","pdf"],["Image","image","Image tools","
 CATP=json.load(open(S('categories.json')))
 CURS=cfg['currencies']; ADS=cfg.get('adsense',''); N=len(TOOLS); YEAR=str(datetime.date.today().year)
 BY={t['path']:t for t in TOOLS}
+POPULAR=cfg.get('popular',[])
 cj=open(S('static','common.js')).read()
 ICONS=dict(re.findall(r"(\w+): '(<[^']*)'",cj[cj.index('function toolIcon'):cj.index("}[k] || ''")]))
 def icon(k): return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS.get(k,'')+'</svg>'
@@ -32,6 +33,7 @@ ADS_TEXT=('<p>CobbleKit is free because it shows ads from Google AdSense. Google
 def fill(s,path=None):
     s=s.replace('{{N}}',str(N)).replace('{{YEAR}}',YEAR)
     s=s.replace('<!--@DDM-->',''.join(f'<a href="/#{c[1]}"><b>{c[2]}</b> <small>{len(incat(c))}</small></a>' for c in CATS))
+    s=s.replace('<!--@POPULAR-->','<div class="tools">'+''.join(tl(BY[x]) for x in POPULAR)+'</div>')
     s=s.replace('<!--@CUROPTS-->',''.join(f'<option value="{k}"{" selected" if i==0 else ""}>{k}</option>' for i,k in enumerate(CURS)))
     s=s.replace('<!--@CATGRID-->','<div class="cats" id="catgrid">'+''.join(f'<a class="cat" href="{CATP[c[1]]['path']}"><i style="background:{c[3]}">{icon(c[4])}</i>{c[2]}<small class="note">{len(incat(c))} tools</small></a>' for c in CATS)+'</div>')
     for c in CATS:
