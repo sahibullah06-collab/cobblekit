@@ -45,6 +45,12 @@ def fill(s,path=None):
     return s
 open(os.path.join(D,'common.js'),'w').write(cj.replace('/*@TOOLS*/',json.dumps([[t['cat'],t['path'],t['name'],t['desc'],t['color'],t['icon']] for t in TOOLS],ensure_ascii=False,separators=(',',':'))))
 header=open(S('partials','header.html')).read(); footer=open(S('partials','footer.html')).read()
+import hashlib
+_HC={}
+def hv(url):
+    # cache-busting tag from the file's content, so a changed file always gets a new URL
+    if url not in _HC: _HC[url]=hashlib.sha1(open(os.path.join(D,url.lstrip('/')),'rb').read()).hexdigest()[:10]
+    return url+'?v='+_HC[url]
 def head(m):
     t,d=e(m['title']),e(m['description']); ot=e(m.get('ogtitle',m['title']))
     o=['<!DOCTYPE html>',('<html lang="en" dir="ltr" data-cur="'+m['cur']+'">' if m.get('cur') else '<html lang="en" dir="ltr">'),'<head>','<meta charset="utf-8">',
@@ -60,7 +66,7 @@ def head(m):
         f'<meta property="og:image" content="{BASE}/og.png">','<meta property="og:image:width" content="1200">','<meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',f'<meta name="twitter:title" content="{ot}">',f'<meta name="twitter:description" content="{d}">',
         f'<meta name="twitter:image" content="{BASE}/og.png">','<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>','',
-        f'<link rel="stylesheet" href="/site.css?v={V}">']
+        f'<link rel="stylesheet" href="{hv("/site.css")}">']
     if ADS and m.get('canonical') and 'noindex' not in (m.get('robots') or ''):
         o.append(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS}" crossorigin="anonymous"></script>')
     return '\n'.join(o)+'\n'
@@ -90,10 +96,10 @@ def catpage(c):
           f'<main id="main"><div class="wrap"><section class="sec"><div class="sech"><h2>All {cn} {c[2].lower() if c[0]!="PDF" else c[2]}</h2></div><div class="tools">'+''.join(tl(t) for t in ts)+'</div></section>\n'
           f'<section class="howto prose"><div>{C["intro"]}</div><div><h2>Frequently asked questions</h2>{faq}</div></section>\n'
           f'<section class="sec"><div class="sech"><h2>Other categories</h2></div><div class="catlinks">{others}</div></section></div></main>\n')
-    out=head(m)+ld+'</head>\n<body>\n'+header+'\n'+body+footer+'\n'+f'<script src="/common.js?v={V}"></script>\n</body>\n</html>\n'
+    out=head(m)+ld+'</head>\n<body>\n'+header+'\n'+body+footer+'\n'+f'<script src="{hv("/common.js")}"></script>\n</body>\n</html>\n'
     out=catlinks(fill(out)); assert '<!--@' not in out and '{{' not in out, k
     open(os.path.join(D,C['path'][1:]+'.html'),'w',encoding='utf-8').write(out); pages.append(m)
-def vsrc(s): return s+('?v='+V if s.startswith('/js/') else '')
+def vsrc(s): return hv(s) if s.startswith('/js/') else s
 pages=[]
 for f in sorted(glob.glob(S('pages','*.html'))):
     raw=open(f,encoding='utf-8').read()
@@ -111,7 +117,7 @@ for f in sorted(glob.glob(S('pages','*.html'))):
         cc=next(c for c in CATS if c[0]==BY[path]['cat'])
         body=body.replace('<section class="band"><div class="wrap">',f'<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="{CATP[cc[1]]["path"]}">{cc[2]}</a></nav>',1)
     out=head(m)+ld+'</head>\n<body>\n'+header+'\n'+body+footer+'\n'
-    out+=f'<script src="/common.js?v={V}"></script>\n'+''.join(f'<script src="{vsrc(s)}"></script>\n' for s in m['scripts'])+'</body>\n</html>\n'
+    out+=f'<script src="{hv("/common.js")}"></script>\n'+''.join(f'<script src="{vsrc(s)}"></script>\n' for s in m['scripts'])+'</body>\n</html>\n'
     ns='<noscript><p class="msg err">This tool needs JavaScript. Please turn it on in your browser settings.</p></noscript>\n'
     if ns in out and '<section class="howto' in out:
         out=out.replace(ns,'',1); i=out.index('<section class="howto'); out=out[:i]+ns+out[i:]
