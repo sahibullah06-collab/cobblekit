@@ -75,6 +75,9 @@ for f in sorted(glob.glob(S('pages','*.html'))):
     if not ld and path in BY: ld=toolld(m,body,BY[path])
     out=head(m)+ld+'</head>\n<body>\n'+header+'\n'+body+footer+'\n'
     out+=f'<script src="/common.js?v={V}"></script>\n'+''.join(f'<script src="{vsrc(s)}"></script>\n' for s in m['scripts'])+'</body>\n</html>\n'
+    ns='<noscript><p class="msg err">This tool needs JavaScript. Please turn it on in your browser settings.</p></noscript>\n'
+    if ns in out and '<section class="howto' in out:
+        out=out.replace(ns,'',1); i=out.index('<section class="howto'); out=out[:i]+ns+out[i:]
     out=fill(out,path)
     assert '<!--@' not in out and '{{' not in out, f
     open(os.path.join(D,os.path.basename(f)),'w',encoding='utf-8').write(out)
