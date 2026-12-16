@@ -96,6 +96,7 @@
   "compress-pdf"
  ],
  "pdf-to-text": [
+  "image-to-text",
   "jpg-to-pdf",
   "pdf-to-jpg",
   "pdf-to-excel",
@@ -816,5 +817,13 @@
   "mortgage-calculator",
   "sales-tax-calculator",
   "compound-interest-calculator"
+ ],
+ "image-to-text": [
+  "pdf-to-text",
+  "image-compressor",
+  "crop-image",
+  "rotate-image",
+  "word-counter",
+  "remove-line-breaks"
  ]
 }

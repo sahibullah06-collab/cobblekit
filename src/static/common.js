@@ -282,7 +282,7 @@ const TAGS = {
   '/json-formatter': 'pretty beautify validate lint', '/bmi-calculator': 'body mass weight health', '/loan-calculator': 'personal loan payment amortization finance borrow',
   '/savings-calculator': 'goal save money emergency fund', '/investment-calculator': 'invest monthly 401k ira index fund grow stocks', '/sales-tax-calculator': 'gst vat hst pst state tax', '/salary-calculator': 'wage pay hourly income',
   '/percentage-calculator': 'percent', '/unit-converter': 'convert length weight temperature metric imperial', '/age-calculator': 'birthday born',
-  '/text-to-speech': 'read aloud voice tts', '/text-compare': 'diff difference', '/remove-exif': 'gps metadata privacy location',
+  '/text-to-speech': 'read aloud voice tts', '/text-compare': 'diff difference', '/remove-exif': 'gps metadata privacy location', '/image-to-text': 'ocr extract text from picture photo screenshot scan copy',
   '/compound-interest-calculator': 'interest growth', '/tip-calculator': 'gratuity bill split', '/discount-calculator': 'sale off price',
   '/timestamp-converter': 'epoch unix date time', '/uuid-generator': 'guid id', '/hash-generator': 'sha md5 checksum', '/zakat-calculator': 'charity', '/mortgage-calculator': 'home house loan piti pmi escrow refinance', '/auto-loan-calculator': 'car vehicle payment finance', '/paycheck-calculator': 'take home salary after tax net pay federal fica w4', '/take-home-pay-calculator-uk': 'uk salary after tax net pay paye national insurance hmrc', '/grade-calculator': 'test score marks percentage letter grade', '/fuel-cost-calculator': 'gas petrol mpg trip road', '/calorie-calculator': 'tdee bmr diet weight loss'
 };
