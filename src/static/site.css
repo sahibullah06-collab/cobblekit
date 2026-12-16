@@ -283,3 +283,4 @@ table.amort th,table.amort td{padding:7px 10px;border-bottom:1px solid var(--lin
 table.amort th:first-child,table.amort td:first-child{text-align:left}
 table.amort thead th{font-weight:600;color:var(--mute);font-size:13px}
 optgroup{font-weight:600}
+.band .upd{font-size:13px;opacity:.75;margin-top:8px}
