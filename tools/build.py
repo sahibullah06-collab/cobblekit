@@ -7,7 +7,8 @@ V=cfg['version']; BASE=cfg['base']
 e=lambda s:html.escape(s,quote=True)
 shutil.rmtree(D,ignore_errors=True); shutil.copytree(S('static'),D)
 TOOLS=json.load(open(S('tools.json'))); RELATED=json.load(open(S('related.json')))
-CATS=[["PDF","pdf","PDF tools","#e5484d","pdf"],["Image","image","Image tools","#16a34a","img"],["Text","text","Text tools","#f59e0b","text"],["Developer","dev","Developer tools","#7c3aed","code"],["Calculators","calc","Calculators","#2563eb","pct"],["Money","money","Money tools","#0891b2","chart"]]
+CATS=[["PDF","pdf","PDF tools","#e5484d","pdf"],["Image","image","Image tools","#16a34a","img"],["Text","text","Text tools","#f59e0b","text"],["Developer","dev","Developer tools","#7c3aed","code"],["Calculators","calc","Calculators","#2563eb","pct"],["Money","money","Money calculators","#0891b2","chart"]]
+CATP=json.load(open(S('categories.json')))
 CURS=cfg['currencies']; ADS=cfg.get('adsense',''); N=len(TOOLS); YEAR=str(datetime.date.today().year)
 BY={t['path']:t for t in TOOLS}
 cj=open(S('static','common.js')).read()
@@ -32,7 +33,7 @@ def fill(s,path=None):
     s=s.replace('{{N}}',str(N)).replace('{{YEAR}}',YEAR)
     s=s.replace('<!--@DDM-->',''.join(f'<a href="/#{c[1]}"><b>{c[2]}</b> <small>{len(incat(c))}</small></a>' for c in CATS))
     s=s.replace('<!--@CUROPTS-->',''.join(f'<option value="{k}"{" selected" if i==0 else ""}>{k}</option>' for i,k in enumerate(CURS)))
-    s=s.replace('<!--@CATGRID-->','<div class="cats" id="catgrid">'+''.join(f'<a class="cat" href="#{c[1]}"><i style="background:{c[3]}">{icon(c[4])}</i>{c[2]}<small class="note">{len(incat(c))} tools</small></a>' for c in CATS)+'</div>')
+    s=s.replace('<!--@CATGRID-->','<div class="cats" id="catgrid">'+''.join(f'<a class="cat" href="{CATP[c[1]]['path']}"><i style="background:{c[3]}">{icon(c[4])}</i>{c[2]}<small class="note">{len(incat(c))} tools</small></a>' for c in CATS)+'</div>')
     for c in CATS:
         s=s.replace(f'<!--@CAT:{c[1]}-->',f'<section class="sec" id="{c[1]}"><div class="sech"><h2>{c[2]}</h2></div><div class="tools" id="t-{c[1]}">'+''.join(tl(t) for t in incat(c))+'</div></section>')
     s=s.replace('"@ITEMLIST"',json.dumps({"@type":"ItemList","name":"CobbleKit tools","numberOfItems":N,"itemListElement":[{"@type":"ListItem","position":i+1,"name":t['name'],"url":BASE+t['path']} for i,t in enumerate(TOOLS)]},ensure_ascii=False,separators=(',',':')))
@@ -72,6 +73,26 @@ def toolld(m,body,t):
         txt=lambda h:html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',h))).strip()
         g.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":txt(q),"acceptedAnswer":{"@type":"Answer","text":txt(a)}} for q,a in qa]})
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False,separators=(',',':'))+'</script>\n'
+def catlinks(s):
+    for k,v in CATP.items(): s=s.replace(f'"/#{k}"','"'+v['path']+'"').replace(f'{BASE}/#{k}"',BASE+v['path']+'"')
+    return s
+def catpage(c):
+    k=c[1]; C=CATP[k]; url=BASE+C['path']; ts=incat(c); cn=str(len(ts))
+    d=C['desc'].replace('{{CN}}',cn)
+    m={"title":C['title']+' | CobbleKit',"ogtitle":C['title'],"description":d,"canonical":url,"ogurl":url,"robots":"index, follow, max-image-preview:large"}
+    faq=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in C['faq'])
+    g=[{"@type":"CollectionPage","name":C['h1'],"url":url,"description":d,"mainEntity":{"@type":"ItemList","numberOfItems":len(ts),"itemListElement":[{"@type":"ListItem","position":i+1,"name":t['name'],"url":BASE+t['path']} for i,t in enumerate(ts)]}},
+       {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},{"@type":"ListItem","position":2,"name":C['h1'],"item":url}]},
+       {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in C['faq']]}]
+    ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False,separators=(',',':'))+'</script>\n'
+    others=''.join(f'<a href="{CATP[o[1]]["path"]}">{o[2]} <small>{len(incat(o))}</small></a>' for o in CATS if o is not c)
+    body=(f'<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span>{e(C["h1"])}</span></nav><h1>{e(C["h1"])}</h1><p>{e(C["sub"])}</p></div></section>\n'
+          f'<main id="main"><div class="wrap"><section class="sec"><div class="sech"><h2>All {cn} {c[2].lower() if c[0]!="PDF" else c[2]}</h2></div><div class="tools">'+''.join(tl(t) for t in ts)+'</div></section>\n'
+          f'<section class="howto prose"><div>{C["intro"]}</div><div><h2>Frequently asked questions</h2>{faq}</div></section>\n'
+          f'<section class="sec"><div class="sech"><h2>Other categories</h2></div><div class="catlinks">{others}</div></section></div></main>\n')
+    out=head(m)+ld+'</head>\n<body>\n'+header+'\n'+body+footer+'\n'+f'<script src="/common.js?v={V}"></script>\n</body>\n</html>\n'
+    out=catlinks(fill(out)); assert '<!--@' not in out and '{{' not in out, k
+    open(os.path.join(D,C['path'][1:]+'.html'),'w',encoding='utf-8').write(out); pages.append(m)
 def vsrc(s): return s+('?v='+V if s.startswith('/js/') else '')
 pages=[]
 for f in sorted(glob.glob(S('pages','*.html'))):
@@ -87,15 +108,18 @@ for f in sorted(glob.glob(S('pages','*.html'))):
         if up:
             y,mo=up.split('-')[:2]; label=['January','February','March','April','May','June','July','August','September','October','November','December'][int(mo)-1]+' '+y
             body=re.sub(r'(<section class="band"><div class="wrap"><h1>.*?</h1><p>.*?</p>)',lambda x:x.group(1)+f'<p class="upd">Updated <time datetime="{up}">{label}</time></p>',body,count=1,flags=re.S)
+        cc=next(c for c in CATS if c[0]==BY[path]['cat'])
+        body=body.replace('<section class="band"><div class="wrap">',f'<section class="band"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="{CATP[cc[1]]["path"]}">{cc[2]}</a></nav>',1)
     out=head(m)+ld+'</head>\n<body>\n'+header+'\n'+body+footer+'\n'
     out+=f'<script src="/common.js?v={V}"></script>\n'+''.join(f'<script src="{vsrc(s)}"></script>\n' for s in m['scripts'])+'</body>\n</html>\n'
     ns='<noscript><p class="msg err">This tool needs JavaScript. Please turn it on in your browser settings.</p></noscript>\n'
     if ns in out and '<section class="howto' in out:
         out=out.replace(ns,'',1); i=out.index('<section class="howto'); out=out[:i]+ns+out[i:]
-    out=fill(out,path)
+    out=fill(out,path); out=catlinks(out)
     assert '<!--@' not in out and '{{' not in out, f
     open(os.path.join(D,os.path.basename(f)),'w',encoding='utf-8').write(out)
     pages.append(m)
+for c in CATS: catpage(c)
 sm=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 today=cfg.get('lastmod') or datetime.date.today().isoformat()
 for m in pages:

@@ -16,7 +16,8 @@ if (CUR[PAGE_CUR]) curCode = PAGE_CUR;
 // [category, url, name, short description, color, icon]
 const TOOLS = /*@TOOLS*/;
 // [category, section id, menu name, color, icon]
-const CATS = [["PDF", "pdf", "PDF tools", "#e5484d", "pdf"], ["Image", "image", "Image tools", "#16a34a", "img"], ["Text", "text", "Text tools", "#f59e0b", "text"], ["Developer", "dev", "Developer tools", "#7c3aed", "code"], ["Calculators", "calc", "Calculators", "#2563eb", "pct"], ["Money", "money", "Money tools", "#0891b2", "chart"]];
+const CATS = [["PDF", "pdf", "PDF tools", "#e5484d", "pdf"], ["Image", "image", "Image tools", "#16a34a", "img"], ["Text", "text", "Text tools", "#f59e0b", "text"], ["Developer", "dev", "Developer tools", "#7c3aed", "code"], ["Calculators", "calc", "Calculators", "#2563eb", "pct"], ["Money", "money", "Money calculators", "#0891b2", "chart"]];
+const CATPATH = {pdf: "/pdf-tools", image: "/image-tools", text: "/text-tools", dev: "/developer-tools", calc: "/calculators", money: "/money-calculators"};
 const LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2l13 7.5v15L17 32 4 24.5v-15z" fill="#6d3df5"/><path d="M17 2l13 7.5L17 17 4 9.5z" fill="#9b7bff"/><path d="M17 17v15L4 24.5v-15z" fill="#4a1fd1"/></svg>';
 const theme = (() => { try { return localStorage.getItem('ck:theme') || ''; } catch (e) { return ''; } })();
 if (theme) document.documentElement.dataset.theme = theme;
@@ -27,7 +28,7 @@ h.className = 'top';
 h.innerHTML = `<div class="wrap"><a class="brand" href="/index">${LOGO}${SITE}</a>
 <button type="button" class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="hbar"><nav><a class="plain" href="/index">Home</a><a class="plain" href="/#all">All tools</a>
-<div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Categories<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="ddm">${CATS.map(c => `<a href="/#${c[1]}"><b>${c[2]}</b> <small>${TOOLS.filter(t => t[0] === c[0]).length}</small></a>`).join('')}</div></div>
+<div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false">Categories<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="ddm">${CATS.map(c => `<a href="${CATPATH[c[1]]}"><b>${c[2]}</b> <small>${TOOLS.filter(t => t[0] === c[0]).length}</small></a>`).join('')}</div></div>
 <a class="plain" href="/about">About</a></nav>
 <div class="hr"><select id="curSel" class="cursel" aria-label="Currency">${Object.keys(CUR).map(k => `<option value="${k}"${k === curCode ? ' selected' : ''}>${k}</option>`).join('')}</select>
 <button type="button" class="tgl" id="themeBtn" aria-label="Dark or light mode"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14 11A6.5 6.5 0 017 4a6.5 6.5 0 107 7z" fill="currentColor"/></svg></button>
@@ -72,7 +73,7 @@ if (!document.querySelector('footer')) {
 const f = document.createElement('footer');
 f.innerHTML = `<div class="wrap fgrid"><div><a class="brand" href="/index">${LOGO}${SITE}</a><p>${TOOLS.length} free online tools for PDF files, images, text, developers and everyday maths. The tools run in your browser: files you open are processed on your device and are not uploaded to us. <a href="/privacy#files">How we handle data</a></p></div>
 <div><h4>Quick links</h4><a href="/index">Home</a><a href="/#all">All tools</a><a href="/about">About us</a></div>
-<div><h4>Categories</h4>${CATS.map(c => `<a href="/#${c[1]}">${c[2]}</a>`).join('')}</div>
+<div><h4>Categories</h4>${CATS.map(c => `<a href="${CATPATH[c[1]]}">${c[2]}</a>`).join('')}</div>
 <div><h4>Support</h4><a href="/contact">Contact us</a><a href="/contact#cf">Report a problem</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><a href="/disclaimer">Disclaimer</a></div></div>
 <div class="wrap fcopy">&copy; ${new Date().getFullYear()} CobbleKit.com. All rights reserved.</div>`;
 document.body.append(f);
@@ -278,12 +279,12 @@ const TAGS = {
   '/pdf-to-jpg': 'image png convert', '/pdf-to-text': 'extract copy txt', '/image-compressor': 'reduce shrink smaller jpg png photo size',
   '/image-resizer': 'scale dimensions photo', '/image-converter': 'png jpg webp format', '/word-counter': 'characters count letters',
   '/case-converter': 'uppercase lowercase capital', '/password-generator': 'secure random strong', '/qr-code-generator': 'qrcode barcode',
-  '/json-formatter': 'pretty beautify validate lint', '/bmi-calculator': 'body mass weight health', '/loan': 'mortgage emi car auto home finance',
-  '/savings': 'goal save money', '/investment': 'sip mutual fund grow', '/sales-tax-calculator': 'gst vat hst tax', '/salary-calculator': 'wage pay hourly income',
+  '/json-formatter': 'pretty beautify validate lint', '/bmi-calculator': 'body mass weight health', '/loan-calculator': 'personal loan payment amortization finance borrow',
+  '/savings-calculator': 'goal save money emergency fund', '/investment-calculator': 'invest monthly 401k ira index fund grow stocks', '/sales-tax-calculator': 'gst vat hst pst state tax', '/salary-calculator': 'wage pay hourly income',
   '/percentage-calculator': 'percent', '/unit-converter': 'convert length weight temperature metric imperial', '/age-calculator': 'birthday born',
   '/text-to-speech': 'read aloud voice tts', '/text-compare': 'diff difference', '/remove-exif': 'gps metadata privacy location',
   '/compound-interest-calculator': 'interest growth', '/tip-calculator': 'gratuity bill split', '/discount-calculator': 'sale off price',
-  '/timestamp-converter': 'epoch unix date time', '/uuid-generator': 'guid id', '/hash-generator': 'sha md5 checksum', '/zakat': 'charity'
+  '/timestamp-converter': 'epoch unix date time', '/uuid-generator': 'guid id', '/hash-generator': 'sha md5 checksum', '/zakat-calculator': 'charity', '/mortgage-calculator': 'home house loan piti pmi escrow refinance', '/auto-loan-calculator': 'car vehicle payment finance', '/paycheck-calculator': 'take home salary after tax net pay federal fica w4', '/take-home-pay-calculator-uk': 'uk salary after tax net pay paye national insurance hmrc', '/grade-calculator': 'test score marks percentage letter grade', '/fuel-cost-calculator': 'gas petrol mpg trip road', '/calorie-calculator': 'tdee bmr diet weight loss'
 };
 const toolText = t => (t[2] + ' ' + t[3] + ' ' + t[0] + ' ' + (TAGS[t[1]] || '')).toLowerCase();
 function attachSearch(inp, box) {

@@ -529,7 +529,7 @@
  ],
  "percentage-calculator": [
   "gpa-calculator",
-  "marks-percentage-calculator",
+  "grade-calculator",
   "fraction-calculator",
   "average-calculator",
   "online-calculator",
@@ -564,14 +564,14 @@
  ],
  "average-calculator": [
   "gpa-calculator",
-  "marks-percentage-calculator",
+  "grade-calculator",
   "percentage-calculator",
   "fraction-calculator",
   "online-calculator",
   "unit-converter"
  ],
  "gpa-calculator": [
-  "marks-percentage-calculator",
+  "grade-calculator",
   "average-calculator",
   "percentage-calculator",
   "fraction-calculator"
@@ -582,7 +582,7 @@
   "average-calculator",
   "online-calculator",
   "unit-converter",
-  "marks-percentage-calculator"
+  "grade-calculator"
  ],
  "online-calculator": [
   "roman-numeral-converter",
@@ -629,40 +629,40 @@
   "unit-converter",
   "random-number-generator"
  ],
- "marks-percentage-calculator": [
+ "grade-calculator": [
   "gpa-calculator",
   "percentage-calculator",
   "average-calculator",
   "fraction-calculator"
  ],
- "savings": [
-  "loan",
+ "savings-calculator": [
+  "loan-calculator",
   "credit-card-payoff-calculator",
   "simple-interest-calculator",
   "compound-interest-calculator",
   "inflation-calculator",
-  "investment"
+  "investment-calculator"
  ],
- "investment": [
-  "savings",
+ "investment-calculator": [
+  "savings-calculator",
   "roi-calculator",
-  "zakat",
+  "zakat-calculator",
   "compound-interest-calculator",
   "inflation-calculator",
   "simple-interest-calculator"
  ],
- "loan": [
+ "loan-calculator": [
   "mortgage-calculator",
   "auto-loan-calculator",
   "credit-card-payoff-calculator",
-  "savings",
+  "savings-calculator",
   "simple-interest-calculator",
   "compound-interest-calculator"
  ],
- "zakat": [
-  "investment",
+ "zakat-calculator": [
+  "investment-calculator",
   "roi-calculator",
-  "savings",
+  "savings-calculator",
   "compound-interest-calculator",
   "inflation-calculator",
   "simple-interest-calculator"
@@ -684,17 +684,17 @@
   "budget-calculator"
  ],
  "compound-interest-calculator": [
-  "loan",
+  "loan-calculator",
   "credit-card-payoff-calculator",
-  "investment",
+  "investment-calculator",
   "roi-calculator",
-  "savings",
+  "savings-calculator",
   "simple-interest-calculator"
  ],
  "simple-interest-calculator": [
-  "loan",
+  "loan-calculator",
   "credit-card-payoff-calculator",
-  "investment",
+  "investment-calculator",
   "roi-calculator",
   "compound-interest-calculator",
   "budget-calculator"
@@ -740,28 +740,28 @@
   "commission-calculator"
  ],
  "roi-calculator": [
-  "investment",
-  "savings",
+  "investment-calculator",
+  "savings-calculator",
   "inflation-calculator",
   "profit-margin-calculator",
   "markup-calculator",
   "break-even-calculator"
  ],
  "inflation-calculator": [
-  "loan",
+  "loan-calculator",
   "credit-card-payoff-calculator",
   "simple-interest-calculator",
   "compound-interest-calculator",
-  "savings",
-  "investment"
+  "savings-calculator",
+  "investment-calculator"
  ],
  "credit-card-payoff-calculator": [
-  "loan",
+  "loan-calculator",
   "inflation-calculator",
   "simple-interest-calculator",
   "compound-interest-calculator",
   "budget-calculator",
-  "savings"
+  "savings-calculator"
  ],
  "fuel-cost-calculator": [
   "tip-calculator",
@@ -772,7 +772,7 @@
  "budget-calculator": [
   "fuel-cost-calculator",
   "salary-calculator",
-  "loan",
+  "loan-calculator",
   "credit-card-payoff-calculator",
   "tip-calculator",
   "time-calculator"
@@ -786,7 +786,7 @@
   "time-calculator"
  ],
  "mortgage-calculator": [
-  "loan",
+  "loan-calculator",
   "auto-loan-calculator",
   "paycheck-calculator",
   "compound-interest-calculator",
@@ -794,7 +794,7 @@
   "inflation-calculator"
  ],
  "auto-loan-calculator": [
-  "loan",
+  "loan-calculator",
   "mortgage-calculator",
   "sales-tax-calculator",
   "credit-card-payoff-calculator",

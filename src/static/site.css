@@ -284,3 +284,11 @@ table.amort th:first-child,table.amort td:first-child{text-align:left}
 table.amort thead th{font-weight:600;color:var(--mute);font-size:13px}
 optgroup{font-weight:600}
 .band .upd{font-size:13px;opacity:.75;margin-top:8px}
+/* v12 phase 5: breadcrumbs, category links */
+.band .crumbs{font-size:.85rem;opacity:.85;margin:0 0 .4rem}
+.band .crumbs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.band .crumbs span{margin:0 .25rem}
+.catlinks{display:flex;flex-wrap:wrap;gap:.6rem}
+.catlinks a{padding:.55rem .9rem;border:1px solid #e3e0f0;border-radius:999px;background:#fff;color:inherit;text-decoration:none;font-weight:600}
+.catlinks a small{color:#6b6880;font-weight:400;margin-left:.25rem}
+.catlinks a:hover{border-color:#6d3df5;color:#6d3df5}

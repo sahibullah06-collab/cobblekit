@@ -16,7 +16,7 @@ const BASE = process.env.BASE || 'http://localhost:8787';
     const url = BASE + '/' + (p === 'index' ? '' : p);
     const r = await page.goto(url, { waitUntil: 'load' });
     await page.waitForTimeout(300);
-    const OPTIONAL = ['need', 'out@random-picker', 'pay', 'st@zakat'];
+    const OPTIONAL = ['need', 'out@random-picker', 'pay', 'st@zakat-calculator'];
     const empty = (await page.evaluate(() => [...document.querySelectorAll('.big .v, .stats b')].filter(e => e.textContent.trim() === '–').map(e => e.id))).filter(id => !OPTIONAL.includes(id) && !OPTIONAL.includes(id + '@' + p));
     const status = r.status();
     const okStatus = status === 200;

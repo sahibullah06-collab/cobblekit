@@ -641,7 +641,7 @@
 },
 {
 "cat": "Calculators",
-"path": "/marks-percentage-calculator",
+"path": "/grade-calculator",
 "name": "Grade calculator (test score)",
 "desc": "Score to percentage and letter grade",
 "color": "#0ea5e9",
@@ -657,7 +657,7 @@
 },
 {
 "cat": "Money",
-"path": "/loan",
+"path": "/loan-calculator",
 "name": "Loan payment calculator",
 "desc": "Monthly payment and total interest",
 "color": "#0891b2",
@@ -721,7 +721,7 @@
 },
 {
 "cat": "Money",
-"path": "/savings",
+"path": "/savings-calculator",
 "name": "Savings planner",
 "desc": "Monthly saving needed for a goal",
 "color": "#2563eb",
@@ -729,7 +729,7 @@
 },
 {
 "cat": "Money",
-"path": "/investment",
+"path": "/investment-calculator",
 "name": "Monthly investment",
 "desc": "See how a monthly amount grows",
 "color": "#7c3aed",
@@ -825,7 +825,7 @@
 },
 {
 "cat": "Money",
-"path": "/zakat",
+"path": "/zakat-calculator",
 "name": "Zakat calculator",
 "desc": "Zakat due on your wealth",
 "color": "#db2777",
