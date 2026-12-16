@@ -8,7 +8,7 @@ function parseCSV(s, d) {
 }
 $('go').onclick = () => {
   const s = $('t').value; let d = $('d').value; if (d === 'auto') { const l = s.split('\n')[0]; d = [',', ';', '\t'].sort((a, b) => l.split(b).length - l.split(a).length)[0]; }
-  const rows = parseCSV(s, d), cv = v => $('numc').checked && /^-?\d+(\.\d+)?$/.test(v.trim()) ? +v : v;
+  const rows = parseCSV(s, d), cv = v => $('numc').checked && /^-?(0|[1-9]\d*)(\.\d+)?$/.test(v.trim()) ? +v : v;
   if (!rows.length) return showMsg('msg', 'Paste some CSV first.', true);
   const out = $('mode').value === 'arr' ? rows.map(r => r.map(cv)) : rows.slice(1).map(r => Object.fromEntries(rows[0].map((h, i) => [h.trim() || 'column' + (i + 1), cv(r[i] ?? '')])));
   $('o').value = JSON.stringify(out, null, 2); showMsg('msg', ($('mode').value === 'arr' ? rows.length : rows.length - 1) + ' rows converted.');
