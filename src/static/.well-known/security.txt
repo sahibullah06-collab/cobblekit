@@ -1,0 +1,6 @@
+Contact: mailto:contact@cobblekit.com
+Contact: https://cobblekit.com/contact#security
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: en, ur
+Canonical: https://cobblekit.com/.well-known/security.txt
+Policy: https://cobblekit.com/contact#security
